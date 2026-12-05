@@ -106,8 +106,6 @@ impl OverlayTheme {
 pub struct OverlayPrefs {
 	/// Maximum simultaneous bubbles shown on screen (default `4`).
 	pub max:           u32,
-	/// Seconds before a bubble fades out, or `0` to keep until pushed off (default `0`).
-	pub fade:          u32,
 	/// Whether author avatars are displayed (default `true`).
 	pub avatar:        bool,
 	/// Whether role and member badges are displayed (default `true`).
@@ -130,10 +128,7 @@ impl OverlayPrefs {
 	const DEFAULT_MAX: u32 = 4;
 
 	/// Clamps numeric overlay preferences into safe bounds matching the web UI.
-	pub fn sanitize(&mut self) {
-		self.max = self.max.clamp(1, 20);
-		self.fade = self.fade.min(600);
-	}
+	pub fn sanitize(&mut self) { self.max = self.max.clamp(1, 20); }
 
 	/// Formats non-default overlay options into an OBS URL query string (including leading `?` if non-empty).
 	#[must_use]
@@ -141,9 +136,6 @@ impl OverlayPrefs {
 		let mut pairs: Vec<(&'static str, String)> = Vec::new();
 		if self.max != Self::DEFAULT_MAX {
 			pairs.push(("max", self.max.to_string()));
-		}
-		if self.fade != 0 {
-			pairs.push(("fade", self.fade.to_string()));
 		}
 		if !self.avatar {
 			pairs.push(("avatar", "0".to_owned()));
@@ -181,7 +173,6 @@ impl Default for OverlayPrefs {
 	fn default() -> Self {
 		Self {
 			max:           Self::DEFAULT_MAX,
-			fade:          0,
 			avatar:        true,
 			badges:        true,
 			align:         OverlayAlign::Left,
@@ -199,8 +190,6 @@ impl Default for OverlayPrefs {
 pub struct OverlayPrefsPatch {
 	/// Optional maximum message count override.
 	pub max:           Option<u32>,
-	/// Optional fade duration override in seconds.
-	pub fade:          Option<u32>,
 	/// Optional avatar visibility override.
 	pub avatar:        Option<bool>,
 	/// Optional badge visibility override.
@@ -511,9 +500,6 @@ impl Prefs {
 		if let Some(overlay) = &patch.overlay {
 			if let Some(max) = overlay.max {
 				self.overlay.max = max;
-			}
-			if let Some(fade) = overlay.fade {
-				self.overlay.fade = fade;
 			}
 			if let Some(avatar) = overlay.avatar {
 				self.overlay.avatar = avatar;

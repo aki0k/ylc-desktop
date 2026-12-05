@@ -69,6 +69,7 @@ const FIT_ZOOM = { min: 0.2, max: 3 };
 const FIT_SLACK_PX = 2;
 const LEAVE_DURATION_MS = 520;
 
+
 const isPaidEvent = (event: DisplayableEvent): boolean =>
   event.kind === "super_chat" || event.kind === "super_sticker";
 
@@ -232,7 +233,6 @@ export const OverlayApp = ({ settings: providedSettings }: OverlayAppProps) => {
 
   const rowsRef = useRef<OverlayRow[]>([]);
   const heldMapRef = useRef<Map<string, HeldEntry>>(new Map());
-  const fadeTimersRef = useRef<Map<string, number>>(new Map());
   const leaveTimersRef = useRef<Map<string, number>>(new Map());
   const pendingCelebrateRef = useRef<Map<string, DisplayableEvent>>(new Map());
   const celebratedIdsRef = useRef<Set<string>>(new Set());
@@ -357,11 +357,6 @@ export const OverlayApp = ({ settings: providedSettings }: OverlayAppProps) => {
     };
 
     const clearRowTimers = (id: string): void => {
-      const fadeId = fadeTimersRef.current.get(id);
-      if (fadeId !== undefined) {
-        window.clearTimeout(fadeId);
-        fadeTimersRef.current.delete(id);
-      }
       const leaveId = leaveTimersRef.current.get(id);
       if (leaveId !== undefined) {
         window.clearTimeout(leaveId);
@@ -388,12 +383,6 @@ export const OverlayApp = ({ settings: providedSettings }: OverlayAppProps) => {
     };
 
     const startLeave = (id: string): void => {
-      const fadeId = fadeTimersRef.current.get(id);
-      if (fadeId !== undefined) {
-        window.clearTimeout(fadeId);
-        fadeTimersRef.current.delete(id);
-      }
-
       if (!rowsRef.current.some((row) => row.id === id)) return;
       if (leaveTimersRef.current.has(id)) return;
 
@@ -415,17 +404,16 @@ export const OverlayApp = ({ settings: providedSettings }: OverlayAppProps) => {
       leaveTimersRef.current.set(id, leaveTimer);
     };
 
-    const scheduleFade = (id: string): void => {
-      if (settings.fade <= 0) return;
-      const existing = fadeTimersRef.current.get(id);
-      if (existing !== undefined) {
-        window.clearTimeout(existing);
+    // One row beyond `max` stays mounted above the top edge, so the oldest
+    // visible row can slide out instead of vanishing.
+    const trimToKeep = (next: OverlayRow[]): OverlayRow[] => {
+      const keep = settings.max + 1;
+      if (next.length <= keep) return next;
+      for (const item of next.slice(0, next.length - keep)) {
+        clearRowTimers(item.id);
+        pendingCelebrateRef.current.delete(item.id);
       }
-      const timerId = window.setTimeout(() => {
-        fadeTimersRef.current.delete(id);
-        startLeave(id);
-      }, settings.fade * 1000);
-      fadeTimersRef.current.set(id, timerId);
+      return next.slice(next.length - keep);
     };
 
     const showRow = (event: DisplayableEvent, live: boolean): void => {
@@ -459,22 +447,10 @@ export const OverlayApp = ({ settings: providedSettings }: OverlayAppProps) => {
           ];
         }
 
-        // One row beyond `max` stays mounted above the top edge, so the oldest
-        // visible row can slide out instead of vanishing.
-        const keep = settings.max + 1;
-        if (next.length > keep) {
-          const evicted = next.slice(0, next.length - keep);
-          for (const item of evicted) {
-            clearRowTimers(item.id);
-            pendingCelebrateRef.current.delete(item.id);
-          }
-          next = next.slice(next.length - keep);
-        }
-
-        return next;
+        return trimToKeep(next);
       });
 
-      scheduleFade(event.id);
+      // Only new bubbles count as chat activity; edits and moderation updates do not.
     };
 
     const pace = new OverlayPacer<DisplayableEvent>({
@@ -487,9 +463,9 @@ export const OverlayApp = ({ settings: providedSettings }: OverlayAppProps) => {
     });
 
     const commitVisible = (event: DisplayableEvent, live: boolean): void => {
-      // Replays, edits, and rows released from the ML hold window commit on the
-      // next frame. Hold already delayed them, so pacing must not add stagger.
-      if (!live || holdMsRef.current > 0 || rowsRef.current.some((row) => row.id === event.id)) {
+      // Replays and edits commit on the next frame. Every new live bubble, including those
+      // released from the ML hold window, goes through the pacer so bursts never land at once.
+      if (!live || rowsRef.current.some((row) => row.id === event.id)) {
         showRow(event, live);
         return;
       }
@@ -538,7 +514,6 @@ export const OverlayApp = ({ settings: providedSettings }: OverlayAppProps) => {
       }
       heldMapRef.current.clear();
 
-      clearTimerMap(fadeTimersRef.current);
       clearTimerMap(leaveTimersRef.current);
       pendingCelebrateRef.current.clear();
       celebratedIdsRef.current.clear();

@@ -256,7 +256,6 @@ export type OverlayLayout = "small" | "big";
 
 export interface OverlayPrefs {
   max: number;
-  fade: number;
   avatar: boolean;
   badges: boolean;
   align: OverlayAlign;

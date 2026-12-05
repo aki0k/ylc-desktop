@@ -20,7 +20,6 @@ export const OVERLAY_FRAMES: Record<OverlayLayout, { width: number; height: numb
 
 export interface OverlayConfig {
   max: number;
-  fade: number;
   avatar: boolean;
   badges: boolean;
   align: OverlayAlign;
@@ -54,7 +53,6 @@ const readSize = (q: URLSearchParams, key: keyof typeof OVERLAY_SIZE): number =>
 
 export class OverlaySettings {
   readonly max: number;
-  readonly fade: number;
   readonly avatar: boolean;
   readonly badges: boolean;
   readonly align: OverlayAlign;
@@ -69,7 +67,6 @@ export class OverlaySettings {
 
   constructor(config: OverlayConfig) {
     this.max = config.max;
-    this.fade = config.fade;
     this.avatar = config.avatar;
     this.badges = config.badges;
     this.align = config.align;
@@ -100,7 +97,6 @@ export class OverlaySettings {
 
     return new OverlaySettings({
       max: readSize(q, "max"),
-      fade: Math.round(clampNum(q.get("fade"), 0, 0, 600)),
       avatar: q.get("avatar") !== "0",
       badges: q.get("badges") !== "0",
       align: q.get("align") === "right" ? "right" : "left",
@@ -121,7 +117,6 @@ export class OverlaySettings {
   ): OverlaySettings =>
     new OverlaySettings({
       max: prefs.max,
-      fade: prefs.fade,
       avatar: prefs.avatar,
       badges: prefs.badges,
       align: prefs.align,
@@ -159,7 +154,6 @@ export class OverlaySettings {
   toQueryString = (options?: { includePreview?: boolean }): string => {
     const q = new URLSearchParams();
     if (this.max !== OVERLAY_SIZE.max.default) q.set("max", String(this.max));
-    if (this.fade !== 0) q.set("fade", String(this.fade));
     if (!this.avatar) q.set("avatar", "0");
     if (!this.badges) q.set("badges", "0");
     if (this.align !== "left") q.set("align", this.align);

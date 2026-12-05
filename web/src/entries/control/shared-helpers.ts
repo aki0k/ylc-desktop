@@ -18,7 +18,6 @@ export type TranslateFn = (key: I18nKey, params?: I18nParams) => string;
 
 export const DEFAULT_OVERLAY_PREFS: OverlayPrefs = {
   max: OVERLAY_SIZE.max.default,
-  fade: 0,
   avatar: true,
   badges: true,
   align: "left",

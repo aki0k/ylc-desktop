@@ -1,6 +1,6 @@
 name = "ylc"
 product_name = "YLC"
-version = "0.1.0"
+version = "0.1.1"
 identifier = "dev.ylc.app"
 description = "YouTube Live Chat overlay, slow-mode reader, Super Chat TTS, and comment moderation desktop app"
 authors = ["YLC Contributors"]

@@ -651,26 +651,6 @@ export const HomeApp = () => {
               </div>
 
               <div className="field">
-                <label htmlFor="fade">
-                  <span>{t("home.obs.fade")}</span>
-                  <em>
-                    {prefs.overlay.fade === 0
-                      ? t("home.obs.fade_never")
-                      : t("home.obs.fade_value", { n: prefs.overlay.fade })}
-                  </em>
-                </label>
-                <input
-                  id="fade"
-                  type="range"
-                  min={0}
-                  max={120}
-                  step={5}
-                  value={prefs.overlay.fade}
-                  onChange={(e) => updateOverlay("fade", Number(e.target.value))}
-                />
-              </div>
-
-              <div className="field">
                 <span>{t("home.obs.show")}</span>
                 <div className="seg" role="group" aria-label={t("home.obs.show")}>
                   {onlyOptions.map((opt) => (
