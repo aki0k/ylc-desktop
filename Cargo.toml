@@ -36,7 +36,9 @@ serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 tao = "0.38.0"
 thiserror = "2.0.21"
-tokenizers = "0.23.2"
+# Inference only: skip the training-only C++ suffix array (esaxx_fast), which forces a static
+# MSVC runtime and trips LNK4098 on Windows, and the training progress bar.
+tokenizers = { version = "0.23.2", default-features = false, features = ["onig"] }
 tokio = "1.54.1"
 tokio-stream = "0.1.19"
 tokio-util = "0.7.20"

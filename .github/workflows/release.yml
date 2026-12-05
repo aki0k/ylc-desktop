@@ -86,12 +86,13 @@ jobs:
       - name: Install cargo-packager
         run: cargo install cargo-packager --locked
 
+      # Native build: each runner already matches its target (macOS arm64, Windows x64), and
+      # Packager.toml reads the binary from target/release.
       - name: Build release binary with moderation-ml
-        run: cargo build -p ylc --release --target ${{ matrix.target }} --features moderation-ml
+        run: cargo build -p ylc --release --features moderation-ml
 
       - name: Package installer
-        working-directory: apps/ylc
-        run: cargo packager --config Packager.toml --binaries-dir ../../target/${{ matrix.target }}/release --target ${{ matrix.target }} --formats ${{ matrix.formats }}
+        run: cargo packager --release --config apps/ylc/Packager.toml --formats ${{ matrix.formats }}
 
       # The installers already bundle the model and ONNX Runtime; the portable zip ships the same
       # files next to ylc.exe for users who do not want to install.
@@ -104,7 +105,7 @@ jobs:
           name="YLC_${version}_x64_portable"
           stage="target/packager/${name}"
           rm -rf "$stage" && mkdir -p "$stage/model"
-          cp "target/${{ matrix.target }}/release/ylc.exe" "$stage/"
+          cp target/release/ylc.exe "$stage/"
           cp "apps/ylc/resources/${{ matrix.ort_dylib }}" "$stage/"
           cp apps/ylc/resources/model/model.onnx apps/ylc/resources/model/tokenizer.json "$stage/model/"
           cp THIRD_PARTY_NOTICES "$stage/"
