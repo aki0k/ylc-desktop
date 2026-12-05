@@ -187,11 +187,21 @@ async fn read_json(resp: axum::response::Response) -> Value {
 }
 
 async fn read_sse_until(
+	body: axum::body::BodyDataStream,
+	predicate: impl Fn(&str) -> bool,
+) -> String {
+	read_sse_until_within(body, Duration::from_secs(3), predicate).await
+}
+
+/// Like [`read_sse_until`] with a caller-chosen cap. The cap only bounds a hung stream: the
+/// reader returns as soon as `predicate` matches, so a generous cap does not slow passing runs.
+async fn read_sse_until_within(
 	mut body: axum::body::BodyDataStream,
+	cap: Duration,
 	predicate: impl Fn(&str) -> bool,
 ) -> String {
 	let mut buf = String::new();
-	let deadline = tokio::time::Instant::now() + Duration::from_secs(3);
+	let deadline = tokio::time::Instant::now() + cap;
 	while tokio::time::Instant::now() < deadline {
 		match tokio::time::timeout(Duration::from_millis(250), body.next()).await {
 			Ok(Some(Ok(chunk))) => {
@@ -994,8 +1004,12 @@ async fn sse_live_delivery_and_lag_resync_isolate_healthy_client() {
 		app.oneshot(Request::get("/api/events").body(Body::empty()).unwrap()).await.unwrap();
 	assert_eq!(lagged_resp.status(), StatusCode::OK);
 
+	// 2,560 frames through a debug build can exceed the default cap on a slow CI runner.
 	let healthy_reader = tokio::spawn(async move {
-		read_sse_until(healthy_stream, |buf| buf.contains("\"id\":\"burst-2560\"")).await
+		read_sse_until_within(healthy_stream, Duration::from_secs(30), |buf| {
+			buf.contains("\"id\":\"burst-2560\"")
+		})
+		.await
 	});
 
 	hub.publish_tts(TtsCue {

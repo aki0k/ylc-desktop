@@ -215,7 +215,8 @@ where
 			if let ChatEvent::Removed { id } = &event
 				&& events.peek().is_some_and(|next| {
 					!matches!(next, ChatEvent::Removed { .. }) && next.message_id() == Some(id)
-				}) && let Some(replacement) = events.next()
+				})
+				&& let Some(replacement) = events.next()
 			{
 				if self.fits_payload_limit(&replacement) {
 					if self.recent.accept_replacement(id, &replacement) {

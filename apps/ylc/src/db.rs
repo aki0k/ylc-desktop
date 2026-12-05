@@ -245,6 +245,7 @@ fn prepare_private_file(path: &Path) -> std::io::Result<()> {
 }
 
 #[cfg(not(unix))]
+#[expect(clippy::unnecessary_wraps, reason = "keeps the signature of the fallible Unix version")]
 fn prepare_private_file(_path: &Path) -> std::io::Result<()> { Ok(()) }
 
 fn bounded(raw: Option<&str>, max: usize) -> Option<&str> {

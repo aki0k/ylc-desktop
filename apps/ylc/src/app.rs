@@ -139,10 +139,7 @@ impl App {
 			return Ok(());
 		};
 
-		#[cfg_attr(
-			not(target_os = "macos"),
-			expect(unused_mut, reason = "macos configures activation policy")
-		)]
+		// `run_return` borrows the loop mutably on every platform.
 		let mut event_loop = match Self::build_event_loop() {
 			Ok(event_loop) => event_loop,
 			Err(err) => {
