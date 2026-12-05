@@ -1,0 +1,32 @@
+name = "ylc"
+product_name = "YLC"
+version = "0.1.0"
+identifier = "dev.ylc.app"
+description = "YouTube Live Chat overlay, slow-mode reader, Super Chat TTS, and comment moderation desktop app"
+authors = ["YLC Contributors"]
+license_file = "../../THIRD_PARTY_NOTICES"
+out_dir = "../../target/packager"
+binaries_dir = "../../target/release"
+icons = ["assets/icon.png"]
+formats = ["app", "dmg", "nsis", "wix"]
+
+# Bundled runtime resources.
+# Stage `apps/ylc/resources/model/{model.onnx,tokenizer.json}` via `tools/fetch-model.sh`
+# and the platform ONNX Runtime shared library under `apps/ylc/resources/` before packaging.
+resources = [
+	{ src = "../../THIRD_PARTY_NOTICES", target = "THIRD_PARTY_NOTICES" },
+	{ src = "resources/model/*", target = "model" },
+	{ src = "resources/*.*", target = "." },
+]
+
+[[binaries]]
+path = "ylc"
+main = true
+
+[macos]
+info_plist_path = "assets/Info.plist"
+minimum_system_version = "13.0"
+
+[nsis]
+display_language_selector = false
+installer_mode = "currentUser"

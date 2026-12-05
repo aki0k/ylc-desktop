@@ -1,0 +1,65 @@
+/* 404 page layout */
+.nf-wrap {
+  min-height: calc(100vh - 68px);
+  display: grid;
+  place-items: center;
+  padding: 32px 16px 64px;
+}
+
+.nf-scene {
+  width: min(760px, 100%);
+  display: grid;
+  gap: 22px;
+}
+
+.nf-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.nf-big {
+  font-size: clamp(96px, 22vw, 200px);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.85;
+  margin: 0 0 6px 6px;
+  color: var(--ylc-ink);
+}
+
+.nf-chat {
+  display: grid;
+  gap: 22px;
+  --ylc-text: 28px;
+}
+
+.nf-chat .b-row:nth-child(2) .b-bubble {
+  background: var(--ylc-cream);
+}
+
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-left: calc(var(--ylc-avatar) + 14px);
+}
+
+@media (max-width: 560px) {
+  .nf-chat {
+    --ylc-text: 20px;
+    --ylc-avatar: 48px;
+    --ylc-chip-text: 18px;
+    --ylc-chip-h: 40px;
+    --ylc-token: 28px;
+  }
+
+  .nf-actions {
+    margin-left: 0;
+  }
+}

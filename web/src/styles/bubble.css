@@ -1,0 +1,263 @@
+/* Chat bubble component shared by overlay and reader. Depends on tokens.css. */
+.b-row { display: grid; grid-template-columns: var(--ylc-avatar) minmax(0, 1fr); gap: 22px; align-items: center; }
+.b-row .ylc-avatar {
+  width: var(--ylc-avatar);
+  height: var(--ylc-avatar);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--av, #5B3E8C);
+  color: #fff;
+  font: 600 calc(var(--ylc-avatar) * .44) var(--ylc-font);
+  border: 4px solid #fff;
+  box-shadow: var(--ylc-shadow);
+  overflow: hidden;
+  user-select: none;
+}
+.b-row .ylc-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+.b-row.is-member .ylc-avatar { border-color: var(--ylc-member); outline: 3px solid #fff; outline-offset: -1px; }
+.no-avatar .b-row { grid-template-columns: minmax(0, 1fr); }
+.no-avatar .b-row .ylc-avatar { display: none; }
+
+.b-body {
+  position: relative;
+  display: block;
+  justify-self: start;
+  width: max-content;
+  max-width: 100%;
+  min-width: 0;
+  /* The part of the name chip that sits above the bubble. */
+  padding-top: calc(var(--ylc-chip-h) - 24px);
+}
+.b-handle {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 18px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(440px, 80vw);
+  min-width: 0;
+  min-height: var(--ylc-chip-h);
+  padding: 4px 18px;
+  border-radius: var(--ylc-r-pill);
+  background: var(--ylc-chip);
+  color: var(--ylc-ink-2);
+  font: 600 var(--ylc-chip-text) var(--ylc-font);
+  border: var(--ylc-ring) solid #fff;
+  box-shadow: var(--ylc-shadow-chip);
+  line-height: 1.15;
+  overflow: hidden;
+}
+/* Long names stay on one line; the chip may be wider than a short bubble. */
+.b-handle-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.b-handle:has(.ytok) { padding-right: 7px; }
+.b-handle .ytok:first-of-type { margin-left: 8px; }
+.role-owner .b-handle { background: var(--ylc-owner); color: #fff; }
+.role-moderator .b-handle { background: var(--ylc-mod); color: #fff; }
+/* Members read green, as on YouTube; owner, moderator, paid and membership chips keep their own colours. */
+.b-row.is-member:is(.role-viewer, .role-verified):not(.paid, .mem, .redeem) .b-handle { color: var(--ylc-member-name); }
+
+.overlay,
+.reader-main .list {
+  --ylc-bubble-stroke: 3px;
+  --ylc-bubble-outline: var(--ylc-ink);
+}
+
+.b-bubble {
+  grid-area: 2 / 1;
+  justify-self: start;
+  max-width: 100%;
+  margin-top: 0;
+  position: relative;
+  background: var(--ylc-paper);
+  color: var(--ylc-ink);
+  border: var(--ylc-bubble-stroke, 0px) solid var(--ylc-bubble-outline, var(--ylc-ink));
+  border-radius: var(--ylc-r-bubble);
+  padding: 34px 24px 16px;
+  font: 400 var(--ylc-text)/1.35 var(--ylc-font);
+  box-shadow: var(--ylc-shadow);
+  overflow-wrap: anywhere;
+}
+.ylc-custom { width: 1.25em; height: 1.25em; vertical-align: -.28em; margin: 0 1px; object-fit: contain; }
+
+/* Icon style A: solid circle token with a white ring, always at the chip tail */
+.ytok {
+  flex: none;
+  display: inline-block;
+  width: var(--ylc-token);
+  height: var(--ylc-token);
+  filter: drop-shadow(0 1px 2px rgba(27, 21, 48, .35));
+}
+.ytok svg { display: block; width: 100%; height: 100%; }
+.ytok-img {
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: #fff;
+  overflow: hidden;
+  display: inline-grid;
+  place-items: center;
+}
+.ytok-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.b-row.no-badges .ytok:not(.tts),
+.no-badges .b-row .ytok:not(.tts) {
+  display: none;
+}
+.b-row.speaking .ytok.tts { animation: ylc-talk 1s ease-in-out infinite; }
+@keyframes ylc-talk { 50% { transform: scale(1.14); } }
+
+/* Super Chat / Super Sticker: API colours */
+.b-row.paid .b-handle { background: var(--sc-h); color: var(--sc-ht, var(--sc-t)); }
+.b-row.paid .b-bubble { background: var(--sc-b); color: var(--sc-t); padding-top: 34px; }
+.b-row.paid .ylc-text { display: block; }
+.b-amount { display: inline-block; font-weight: 700; font-size: var(--ylc-amount); letter-spacing: -.01em; margin-bottom: 4px; }
+.b-sticker { display: flex; align-items: center; gap: 16px; }
+.b-sticker .ylc-sticker { width: 96px; height: 96px; object-fit: contain; }
+
+/* Overlay: bubbles wrap to at most two lines, then end in an ellipsis. */
+.overlay .b-body { max-width: min(100%, 760px); }
+.overlay .b-bubble > .ylc-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+/* Membership */
+.b-row.mem .b-bubble { background: linear-gradient(135deg, #0F9D4A, var(--ylc-member-2)); color: #fff; }
+.b-row.mem .b-handle { background: var(--ylc-member-dark); color: #fff; }
+.b-mem-head { display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 25px; }
+.b-mem-head .ytok { width: var(--ylc-token-lg); height: var(--ylc-token-lg); }
+.b-mem-msg {
+  display: block;
+  margin-top: 10px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .95);
+  color: #1B1530;
+  font-size: 24px;
+}
+.b-gift-count { font-size: 44px; font-weight: 700; line-height: 1; white-space: nowrap; flex: none; }
+.b-row.redeem .b-bubble { background: #E7F8EE; color: #0B5A2C; font-size: 22px; padding-top: 32px; }
+.b-row.redeem .b-handle { background: #fff; color: #0B5A2C; }
+.b-redeem { display: flex; align-items: center; gap: 12px; }
+.b-redeem .ytok { width: 40px; height: 40px; }
+
+/* Retracted message (reader keeps a stub) */
+.b-row.removed .b-bubble { background: transparent; box-shadow: none; border: 2px dashed var(--ylc-ink-3); color: var(--ylc-ink-3); }
+.b-row.removed .b-handle { opacity: .6; }
+.b-removed { font-style: italic; font-size: .85em; }
+
+/* Moderated messages (reader stubs, flagged indicator, masked spans) */
+.b-row.moderated-hidden .b-bubble {
+  background: transparent;
+  box-shadow: none;
+  border: 2px dashed var(--ylc-ink-3);
+  color: var(--ylc-ink-2);
+  padding: 28px 20px 14px;
+}
+.b-row.moderated-hidden .b-handle { opacity: .75; }
+.b-mod-stub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: .78em;
+  line-height: 1.4;
+}
+.b-mod-reason { font-style: italic; color: var(--ylc-ink-2); }
+.b-mod-actions { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.b-mod-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  min-height: 32px;
+  border-radius: 999px;
+  border: 2px solid var(--ylc-ink-3);
+  background: var(--ylc-paper);
+  color: var(--ylc-ink);
+  font: 600 13px var(--ylc-font);
+  cursor: pointer;
+}
+.b-mod-btn:hover { border-color: var(--ylc-ink); }
+.b-mod-btn.danger { border-color: var(--ylc-err); color: var(--ylc-err); }
+.b-mod-btn.danger:hover { background: var(--ylc-err); color: #fff; }
+.b-mod-revealed {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--ylc-chip);
+  color: var(--ylc-ink);
+  font-size: .92em;
+}
+
+.b-row.moderated-flagged .b-bubble {
+  --ylc-bubble-stroke: 3px;
+  --ylc-bubble-outline: var(--ylc-warn);
+  box-shadow: 0 2px 0 rgba(255, 179, 0, .28), var(--ylc-shadow);
+}
+.b-mod-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #FFF3CD;
+  color: #7A5200;
+  font: 600 13px var(--ylc-font);
+  vertical-align: 2px;
+}
+
+.b-mask {
+  display: inline-block;
+  padding: 0 6px;
+  margin: 0 1px;
+  border-radius: 6px;
+  background: rgba(27, 21, 48, .12);
+  color: var(--ylc-ink-2);
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.b-row.paid .b-mask,
+.b-row.mem .b-mask {
+  background: rgba(0, 0, 0, .22);
+  color: inherit;
+}
+
+/* Right alignment (overlay ?align=right) */
+.align-right .b-row { grid-template-columns: minmax(0, 1fr) var(--ylc-avatar); }
+.align-right .b-row .ylc-avatar { order: 2; }
+.align-right .b-body { justify-self: end; }
+.align-right .b-handle { inset-inline-start: auto; inset-inline-end: 18px; }
+.align-right .b-bubble { justify-self: end; }
+.align-right.no-avatar .b-row { grid-template-columns: minmax(0, 1fr); }
+
+/* Motion */
+.ylc-enter { animation: ylc-pop var(--ylc-dur-pop) var(--ylc-ease-pop) both; }
+.ylc-leave { animation: ylc-out var(--ylc-dur-fade) ease forwards; }
+@keyframes ylc-pop { from { opacity: 0; transform: translateY(16px) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes ylc-out { to { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .ylc-enter, .ylc-leave, .b-row.speaking .ytok.tts { animation: none; }
+}

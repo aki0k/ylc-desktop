@@ -1,0 +1,38 @@
+{
+  "continuationContents": {
+    "liveChatContinuation": {
+      "continuations": [
+        {
+          "invalidationContinuationData": {
+            "continuation": "top-next",
+            "timeoutMs": 10000
+          }
+        }
+      ],
+      "header": {
+        "liveChatHeaderRenderer": {
+          "viewSelector": {
+            "sortFilterSubMenuRenderer": {
+              "subMenuItems": [
+                {
+                  "title": "Top chat",
+                  "selected": true,
+                  "continuation": {
+                    "reloadContinuationData": {"continuation": "top-reload"}
+                  }
+                },
+                {
+                  "title": "Live chat",
+                  "selected": false,
+                  "continuation": {
+                    "reloadContinuationData": {"continuation": "live-reload"}
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,147 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+  ORT_VERSION: "1.32.0"
+
+jobs:
+  package:
+    name: Package (${{ matrix.label }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: macOS arm64
+            os: macos-latest
+            target: aarch64-apple-darwin
+            ort_rid: osx-arm64
+            ort_dylib: libonnxruntime.dylib
+            formats: app,dmg
+          - label: Windows x64
+            os: windows-latest
+            target: x86_64-pc-windows-msvc
+            ort_rid: win-x64
+            ort_dylib: onnxruntime.dll
+            formats: nsis,wix
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Build embedded web UI
+        working-directory: web
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+          bun test
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.98"
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: release-${{ matrix.target }}
+
+      - name: Fetch pinned ONNX toxicity model
+        shell: bash
+        run: ./tools/fetch-model.sh
+
+      - name: Fetch ONNX Runtime dynamic library
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p apps/ylc/resources
+          url="https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/${ORT_VERSION}/microsoft.ml.onnxruntime.${ORT_VERSION}.nupkg"
+          tmp="$(mktemp -d)"
+          curl -fSL "$url" -o "$tmp/ort.nupkg"
+          unzip -p "$tmp/ort.nupkg" "runtimes/${{ matrix.ort_rid }}/native/${{ matrix.ort_dylib }}" > "apps/ylc/resources/${{ matrix.ort_dylib }}"
+          chmod +x "apps/ylc/resources/${{ matrix.ort_dylib }}" || true
+          ls -lh apps/ylc/resources/ apps/ylc/resources/model/
+
+      - name: Run ML toxicity probe tests (native host)
+        if: (runner.os == 'macOS' && matrix.target == 'aarch64-apple-darwin') || runner.os == 'Windows'
+        shell: bash
+        env:
+          YLC_MODEL_RESOURCES_DIR: ${{ github.workspace }}/apps/ylc/resources
+        run: |
+          cargo test -p ylc-moderation --features moderation-ml -- --include-ignored
+
+      - name: Verify Rustdoc and doctests with release features
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: |
+          cargo doc --workspace --no-deps --features ylc/moderation-ml
+          cargo test --workspace --doc --features ylc/moderation-ml
+
+      - name: Install cargo-packager
+        run: cargo install cargo-packager --locked
+
+      - name: Build release binary with moderation-ml
+        run: cargo build -p ylc --release --target ${{ matrix.target }} --features moderation-ml
+
+      - name: Package installer
+        working-directory: apps/ylc
+        run: cargo packager --config Packager.toml --binaries-dir ../../target/${{ matrix.target }}/release --target ${{ matrix.target }} --formats ${{ matrix.formats }}
+
+      # The installers already bundle the model and ONNX Runtime; the portable zip ships the same
+      # files next to ylc.exe for users who do not want to install.
+      - name: Build Windows portable zip (app + ONNX Runtime + model)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(sed -n 's/^version = "\(.*\)"/\1/p' apps/ylc/Packager.toml)"
+          name="YLC_${version}_x64_portable"
+          stage="target/packager/${name}"
+          rm -rf "$stage" && mkdir -p "$stage/model"
+          cp "target/${{ matrix.target }}/release/ylc.exe" "$stage/"
+          cp "apps/ylc/resources/${{ matrix.ort_dylib }}" "$stage/"
+          cp apps/ylc/resources/model/model.onnx apps/ylc/resources/model/tokenizer.json "$stage/model/"
+          cp THIRD_PARTY_NOTICES "$stage/"
+          (cd target/packager && 7z a -tzip "${name}.zip" "${name}" >/dev/null)
+          7z l "target/packager/${name}.zip"
+
+      - name: Collect release artifacts
+        shell: bash
+        run: |
+          mkdir -p release-artifacts
+          find target/packager -maxdepth 2 -type f \( -name "*.dmg" -o -name "*-setup.exe" -o -name "*.msi" -o -name "*_portable.zip" \) -exec cp {} release-artifacts/ \;
+          test -n "$(ls release-artifacts)" || { echo "no installers under target/packager" >&2; find target/packager -maxdepth 3; exit 1; }
+          cp THIRD_PARTY_NOTICES release-artifacts/
+          ls -lh release-artifacts/
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ylc-${{ matrix.target }}
+          path: release-artifacts/*
+
+  draft-release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Generate SHA-256 checksums
+        working-directory: dist
+        run: |
+          sha256sum -- * | tee SHA256SUMS.txt
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: false
+          generate_release_notes: true
+          files: dist/*

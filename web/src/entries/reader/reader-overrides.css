@@ -1,0 +1,127 @@
+/* Reader-local layout helpers and PinnedCard / ToastHost styling for React Reader entry. */
+
+.reader-shell > .notice-banner {
+  grid-row: 1;
+}
+
+.reader-shell > .reader-main {
+  grid-row: 2;
+}
+
+.reader-shell > .player {
+  grid-row: 3;
+}
+
+.float-chip {
+  position: fixed;
+  z-index: 8;
+  top: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 8px 22px rgba(18, 13, 34, 0.28);
+  cursor: pointer;
+}
+
+.float-chip#mode {
+  left: 16px;
+  padding: 0 14px;
+}
+
+.float-chip.settings-chip {
+  right: 16px;
+  width: 36px;
+  padding: 0;
+  background: #2d2547;
+  color: #fff;
+}
+
+.settings-chip svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Always-expanded PinnedCard inside the vertical Super Chat rail */
+.rail-list .pin {
+  border-radius: 16px;
+  background: var(--pin-b, var(--ylc-member, #12A150));
+  color: var(--pin-t, #fff);
+  box-shadow: 0 2px 0 rgba(27, 21, 48, 0.18);
+  flex: none;
+  padding: 12px 14px 14px;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+  display: grid;
+  gap: 4px;
+}
+
+.rail-list .pin:hover {
+  transform: translateY(-1px);
+}
+
+.rail-list .pin-wrap.fresh .pin {
+  animation: ylc-pop var(--ylc-dur-pop, 0.42s) var(--ylc-ease-pop, cubic-bezier(0.2, 1.4, 0.4, 1)) both;
+}
+
+.rail-list .pin-wrap.removed .pin {
+  opacity: 0.6;
+}
+
+.rail-list .pin-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rail-list .pin-top b {
+  font-size: 19px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.rail-list .pin-top .ytok {
+  width: 24px;
+  height: 24px;
+}
+
+.rail-list .pin-who {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.88;
+  overflow-wrap: anywhere;
+}
+
+.rail-list .pin-msg {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* Flagged badge rendered by ChatBubble in reader mode */
+.b-flag-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #FFF3CD;
+  color: #7A5200;
+  font-size: 13px;
+  font-weight: 600;
+  vertical-align: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail-list .pin-wrap.fresh .pin {
+    animation: none;
+  }
+}

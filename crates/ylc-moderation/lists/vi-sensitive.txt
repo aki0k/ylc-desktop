@@ -1,0 +1,111 @@
+# Vietnamese sensitive-topic seed list.
+# Groups are independently toggleable in Settings: [leaders], [party_state].
+# [insults] marks `insult: true` when paired with a sensitive entity.
+
+[leaders]
+# High state and Party office titles (only trigger when paired with a `name:` within <= 3 tokens)
+title:tổng bí thư
+title:chủ tịch nước
+title:thủ tướng
+title:chủ tịch quốc hội
+title:phó thủ tướng
+title:phó chủ tịch nước
+title:phó chủ tịch quốc hội
+title:bộ trưởng
+
+# Full names of current and historical Vietnamese leaders (trigger directly)
+fullname:hồ chí minh
+fullname:bác hồ
+fullname:tô lâm
+fullname:phạm minh chính
+fullname:lương cường
+fullname:trần thanh mẫn
+fullname:nguyễn phú trọng
+fullname:võ nguyên giáp
+fullname:nguyễn xuân phúc
+fullname:võ văn thưởng
+fullname:vương đình huệ
+fullname:nguyễn tấn dũng
+fullname:trương tấn sang
+fullname:nông đức mạnh
+fullname:lê duẩn
+fullname:trường chinh
+fullname:phạm văn đồng
+
+# Given/short names (ONLY trigger when within <= 3 tokens of a `title:` entry)
+name:tô lâm
+name:lâm
+name:chính
+name:cường
+name:mẫn
+name:trọng
+name:minh
+name:giáp
+name:phúc
+name:thưởng
+name:huệ
+name:dũng
+
+# Mocking nicknames (matched in squashed form)
+nickname:8keo
+nickname:tamkeo
+nickname:ho tac
+
+[party_state]
+đảng cộng sản
+đảng cộng sản việt nam
+bộ chính trị
+trung ương đảng
+ban chấp hành trung ương
+chính phủ việt nam
+nhà nước việt nam
+quốc hội việt nam
+mặt trận tổ quốc
+cộng hòa xã hội chủ nghĩa việt nam
+chế độ cộng sản
+phản động
+lật đổ
+chống phá
+việt tân
+ba que
+cờ vàng ba sọc
+cách mạng màu
+
+[insults]
+# Diacritic-sensitive insult terms (avoid folding collisions like chó/cho, đần/dân, điên/điện)
+chó
+đần
+điên
+hèn
+láo
+xạo
+cút
+khùng
+
+# Safe folded insult terms
+~ngu
+~khốn nạn
+~mất dạy
+~óc chó
+~súc vật
+~rác rưởi
+~thối nát
+~tham nhũng
+~bù nhìn
+~độc tài
+~bán nước
+~hại dân
+~lừa đảo
+~ăn cướp
+~vô học
+~vô dụng
+~hèn nhát
+~bọn chó
+~lũ chó
+~đồ ngu
+~thằng ngu
+~bỉ ổi
+~đốn mạt
+~bẩn thỉu
+~câm mồm
+~chết đi

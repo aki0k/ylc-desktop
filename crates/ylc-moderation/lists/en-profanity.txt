@@ -1,0 +1,30 @@
+# English profanity and slurs seed list.
+# Word-boundary matching is enforced on every entry.
+
+fuck
+fucking
+fucker
+motherfucker
+shit
+bullshit
+bitch
+asshole
+bastard
+cunt
+dickhead
+slut
+whore
+faggot
+nigger
+nigga
+retard
+retarded
+kys
+
+# Squashed forms for common obfuscations ("f.u.c.k", "sh1t", "$hit")
+!fuck
+!shit
+!bitch
+!cunt
+!faggot
+!nigger

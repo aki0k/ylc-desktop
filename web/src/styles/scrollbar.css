@@ -1,0 +1,8 @@
+/* Custom scrollbar (plain CSS, no component library). Firefox uses the standard properties,
+   Chromium/WebKit (OBS, Chrome, Edge, Safari) use the ::-webkit-scrollbar pseudo-elements. */
+* { scrollbar-width: thin; scrollbar-color: var(--sb-thumb, var(--ylc-ink)) var(--sb-track, transparent); }
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track { background: var(--sb-track, transparent); }
+::-webkit-scrollbar-thumb { background: var(--sb-thumb, var(--ylc-ink)); border-radius: 999px; border: 4px solid var(--sb-gap, var(--ylc-page)); }
+::-webkit-scrollbar-thumb:hover { background: var(--sb-thumb-hover, var(--ylc-ink-2)); }
+::-webkit-scrollbar-corner { background: transparent; }

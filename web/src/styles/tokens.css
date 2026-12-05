@@ -1,0 +1,109 @@
+/* YLC design tokens — direction 1 "Bong bóng sticker", icon style A (tail tokens).
+   Sizes are 1080p canvas pixels. */
+:root {
+  /* Ink and surfaces */
+  --ylc-ink: #1B1530;
+  --ylc-ink-2: #4A3F63;
+  --ylc-ink-3: #8C83A3;
+  --ylc-paper: #FFFFFF;
+  --ylc-chip: #F1EEF8;
+  --ylc-page: #FFD84D;          /* control panel / brand yellow */
+  --ylc-cream: #FFFBEA;         /* reader page */
+  --ylc-cream-2: #FFF1B8;       /* reader pinned strip */
+  --ylc-stage: #3B2A6B;         /* preview backdrop */
+
+  /* Roles (chip fills and token fills) */
+  --ylc-owner: #E53935;
+  --ylc-mod: #3D5AFE;
+  --ylc-verified: #5F6368;
+  --ylc-m1: #12A150;            /* member < 6 months · sprout */
+  --ylc-m2: #7C4DFF;            /* 6–11 months · star */
+  --ylc-m3: #00A3C4;            /* ≥ 12 months · gem */
+  --ylc-member: #12A150;        /* membership event bubbles */
+  --ylc-member-2: #24C26A;
+  --ylc-member-dark: #0B7A39;
+  --ylc-member-name: #0B7A39;   /* member @handle on the light chip */
+  --ylc-tts: #FF7A1A;           /* speaking indicator */
+  --ylc-ok: #12A150;
+  --ylc-warn: #FFB300;
+  --ylc-err: #E53935;
+
+  /* Super Chat tiers (fallbacks only; live colours come from the API) */
+  --ylc-sc1-h: #1565C0; --ylc-sc1-b: #1E88E5; --ylc-sc1-t: #FFFFFF;
+  --ylc-sc2-h: #00B8D4; --ylc-sc2-b: #00E5FF; --ylc-sc2-t: #1B1530;
+  --ylc-sc3-h: #00BFA5; --ylc-sc3-b: #1DE9B6; --ylc-sc3-t: #1B1530;
+  --ylc-sc4-h: #FFB300; --ylc-sc4-b: #FFCA28; --ylc-sc4-t: #1B1530;
+  --ylc-sc5-h: #E65100; --ylc-sc5-b: #F57C00; --ylc-sc5-t: #FFFFFF;
+  --ylc-sc6-h: #C2185B; --ylc-sc6-b: #E91E63; --ylc-sc6-t: #FFFFFF;
+  --ylc-sc7-h: #D00000; --ylc-sc7-b: #E62117; --ylc-sc7-t: #FFFFFF;
+
+  /* Type */
+  --ylc-font: "Lexend Deca", system-ui, sans-serif;
+  --ylc-text: 26px;             /* chat message */
+  --ylc-chip-text: 23px;        /* @handle */
+  --ylc-amount: 30px;
+  --ylc-reader-text: 30px;
+
+  /* Geometry */
+  --ylc-avatar: 80px;
+  --ylc-chip-h: 48px;
+  --ylc-token: 34px;            /* role/member/TTS token in chip */
+  --ylc-token-lg: 46px;         /* membership headline token */
+  --ylc-r-bubble: 22px;
+  --ylc-r-card: 24px;
+  --ylc-r-pill: 999px;
+  --ylc-border: 6px solid var(--ylc-ink);
+  --ylc-ring: 3px;              /* white ring on avatars, chips, tokens */
+  --ylc-gap: 18px;
+
+  /* Elevation */
+  --ylc-shadow: 0 2px 0 rgba(27, 21, 48, .18), 0 10px 24px -8px rgba(27, 21, 48, .45);
+  --ylc-shadow-chip: 0 2px 6px rgba(27, 21, 48, .25);
+
+  /* Motion */
+  --ylc-ease-pop: cubic-bezier(.2, 1.4, .4, 1);
+  --ylc-dur-pop: .42s;
+  --ylc-dur-fade: .5s;
+}
+
+/* Overlay / surface theme presets selected via ?theme= or reader settings */
+[data-theme="dark"] {
+  --ylc-paper: #1E1830;
+  --ylc-chip: #2E2647;
+  --ylc-ink: #F3EEFF;
+  --ylc-ink-2: #C8BFE0;
+  --ylc-ink-3: #8F85AC;
+  --ylc-member-name: #5BD98A;
+  --ylc-shadow: 0 2px 0 rgba(0, 0, 0, .45), 0 10px 26px -8px rgba(0, 0, 0, .75);
+  --ylc-shadow-chip: 0 2px 8px rgba(0, 0, 0, .45);
+}
+
+[data-theme="compact"] {
+  --ylc-text: 22px;
+  --ylc-chip-text: 19px;
+  --ylc-amount: 25px;
+  --ylc-avatar: 62px;
+  --ylc-chip-h: 40px;
+  --ylc-token: 28px;
+  --ylc-token-lg: 38px;
+  --ylc-r-bubble: 18px;
+  --ylc-gap: 12px;
+}
+
+[data-theme="high-contrast"] {
+  --ylc-paper: #FFFFFF;
+  --ylc-ink: #000000;
+  --ylc-ink-2: #111111;
+  --ylc-ink-3: #4A4A4A;
+  --ylc-chip: #000000;
+  --ylc-shadow: 0 0 0 4px #000000, 0 8px 20px rgba(0, 0, 0, .65);
+  --ylc-shadow-chip: 0 0 0 2px #000000;
+}
+
+[data-theme="high-contrast"] .b-handle {
+  color: #FFFFFF;
+}
+
+[data-theme="high-contrast"] {
+  --ylc-member-name: #6CF08F;
+}

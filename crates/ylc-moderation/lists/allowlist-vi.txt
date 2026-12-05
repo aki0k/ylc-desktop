@@ -1,0 +1,31 @@
+# Vietnamese allowlist of safe phrases that suppress false-positive keyword matches.
+các bạn
+các anh
+các chị
+các em
+lon nước
+lon bia
+lon coca
+lon pepsi
+đi chơi
+đi ăn
+đi ngủ
+đi làm
+đi học
+đi thôi
+chủ tịch xã
+chủ tịch phường
+chủ tịch quận
+chủ tịch huyện
+chủ tịch câu lạc bộ
+chủ tịch clb
+chủ tịch hội sinh viên
+chủ tịch công ty
+cccd
+căn cước
+căn cước công dân
+tồi
+dở
+nhạt
+chơi dở
+chơi tồi

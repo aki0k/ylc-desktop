@@ -1,0 +1,69 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "apps/ylc"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+
+[workspace.dependencies]
+aho-corasick = "1.1.5"
+axum = "0.8.9"
+base64 = "0.23.1"
+bytes = "1.12.2"
+futures = "0.3.34"
+http = "1.6.0"
+image = "0.25.10"
+jiff = { version = "1.1.0", default-features = false, features = ["std"] }
+mime_guess = "2.0.5"
+muda = "0.22.2"
+ort = { version = "=2.0.0-rc.15", default-features = false, features = [
+    "load-dynamic",
+] }
+percent-encoding = "2.3.2"
+rand = "0.10.4"
+regex = "1.13.2"
+reqwest = { version = "0.13.5", default-features = false, features = [
+    "rustls",
+    "json",
+    "gzip",
+    "brotli",
+] }
+rust-embed = { version = "8.14.0", features = ["mime-guess"] }
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+tao = "0.38.0"
+thiserror = "2.0.21"
+tokenizers = "0.23.2"
+tokio = "1.54.1"
+tokio-stream = "0.1.19"
+tokio-util = "0.7.20"
+tower = "0.5.3"
+tower-http = "0.7.1"
+tracing = "0.1.44"
+tracing-subscriber = "0.3.23"
+tray-icon = "0.28.0"
+unicode-normalization = "0.1.26"
+url = "2.5.9"
+webbrowser = "1.2.8"
+ylc-core = { path = "crates/ylc-core" }
+ylc-moderation = { path = "crates/ylc-moderation" }
+ylc-server = { path = "crates/ylc-server" }
+ylc-tts = { path = "crates/ylc-tts" }
+ylc-youtube = { path = "crates/ylc-youtube" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = true
+debug = false

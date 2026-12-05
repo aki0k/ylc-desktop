@@ -1,0 +1,54 @@
+THIRD-PARTY SOFTWARE AND MODEL NOTICES
+======================================
+
+YLC incorporates or draws inspiration from the following third-party projects,
+fonts, runtime libraries, and machine-learning artifacts. Each component remains
+subject to its respective license and usage terms.
+
+--------------------------------------------------------------------------------
+1. lemolatoon/youtube_chat_rs
+--------------------------------------------------------------------------------
+Source:  https://github.com/lemolatoon/youtube_chat_rs
+License: MIT License
+
+InnerTube live-chat endpoint patterns and renderer parsing concepts in
+`ylc-youtube` were informed by `youtube_chat_rs` and implemented cleanly for
+YLC's domain model and cancellation/backpressure contracts.
+
+--------------------------------------------------------------------------------
+2. Lexend Deca (Font)
+--------------------------------------------------------------------------------
+Source:  https://github.com/googlefonts/lexend
+License: SIL Open Font License 1.1 (OFL-1.1)
+
+Used as the primary readable UI and chat-overlay typeface across the embedded
+Control, Reader, and OBS Overlay web surfaces.
+
+--------------------------------------------------------------------------------
+3. Horizon-Labs/multilingual-toxicity-small (ONNX Toxicity Classifier)
+--------------------------------------------------------------------------------
+Source:  https://huggingface.co/Horizon-Labs/multilingual-toxicity-small
+License: Apache License 2.0
+
+Quantized int8 ONNX 7-label multilingual toxicity classifier (`toxicity`,
+`severe_toxicity`, `obscene`, `threat`, `insult`, `identity_attack`,
+`sexual_explicit`) bundled optionally behind the `moderation-ml` feature flag
+for local, offline comment toxicity scoring.
+
+--------------------------------------------------------------------------------
+4. jhu-clsp/mmBERT-small (Pretrained Backbone) & Civil Comments Datasets
+--------------------------------------------------------------------------------
+Sources:
+  - Backbone: https://huggingface.co/jhu-clsp/mmBERT-small (Apache-2.0)
+  - Datasets: google/civil_comments & Horizon-Labs/civil-comments-multilingual
+              (CC0 1.0 Public Domain Dedication)
+
+--------------------------------------------------------------------------------
+5. Microsoft ONNX Runtime
+--------------------------------------------------------------------------------
+Source:  https://github.com/microsoft/onnxruntime
+License: MIT License
+
+Dynamically loaded at runtime (`ort` `load-dynamic`) when the `moderation-ml`
+feature and bundled model assets are present. If absent, YLC starts normally
+with rule-based moderation (keywords, sensitive topics, spam, and user blocks).

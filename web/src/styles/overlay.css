@@ -1,0 +1,79 @@
+/* The transparent overlay fills the OBS Browser Source viewport. */
+html, body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: var(--ylc-font);
+}
+
+body.preview {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+body.preview-night {
+  background-color: #3B2A6B;
+  background-image:
+    radial-gradient(circle at 78% 32%, rgba(255, 217, 160, .42), transparent 44%),
+    linear-gradient(180deg, #251B4C 0%, #3B2A6B 55%, #5B3E8C 100%);
+}
+
+body.preview-day {
+  background-color: #8FD3FF;
+  background-image:
+    radial-gradient(circle at 84% 18%, rgba(255, 245, 157, .9), transparent 22%),
+    linear-gradient(180deg, #8FD3FF 0%, #DDF3FF 65%, #9CDB6E 65.5%, #6CC04A 100%);
+}
+
+#confetti-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.overlay {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(100vw / var(--scale));
+  height: calc(100vh / var(--scale));
+  box-sizing: border-box;
+  /* Keeps the avatar ring and shadow off the source's edge. */
+  padding-inline: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--ylc-gap);
+  zoom: var(--scale);
+  z-index: 2;
+}
+
+/* Hidden unzoomed copy of a one-line row, measured to fit `max` rows. */
+.overlay.overlay-probe {
+  --scale: 1;
+  height: auto;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.overlay > .b-row {
+  flex: none;
+}
+
+.overlay > .b-row {
+  transition: opacity .3s ease;
+}
+
+/* Rows pushed past the top edge fade while they slide out. */
+.overlay > [data-overflow] {
+  opacity: 0;
+}
+
+.overlay.no-badges .ytok:not(.tts) {
+  display: none;
+}

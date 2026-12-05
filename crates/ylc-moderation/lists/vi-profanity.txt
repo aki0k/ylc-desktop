@@ -1,0 +1,82 @@
+# Vietnamese profanity and teencode seed list.
+# Syntax:
+#   bare  -> Exact match (NFC lowercase, repeated letters collapsed; diacritic-sensitive)
+#   ~term -> Folded match (diacritics stripped, đ -> d; safe non-colliding terms only)
+#   !term -> Squashed match (folded + separators between single letters removed + leet map)
+#   /re/  -> Regular expression match on exact normalized text
+
+# Diacritic-sensitive terms (must stay exact so "các bạn", "lon nước", "đi chơi" never match)
+cặc
+lồn
+đĩ
+đụ
+địt
+buồi
+dái
+đéo
+đếch
+lìn
+cứt
+chịch
+nứng
+
+# Safe folded profanity and insult phrases
+~vkl
+~vcl
+~vl
+~đmm
+~dmm
+~đcm
+~dcm
+~đkm
+~dkm
+~clgt
+~ccmm
+~óc chó
+~chó đẻ
+~cút mẹ
+~con mẹ
+~mẹ mày
+~bố mày
+~khốn nạn
+~mất dạy
+~súc vật
+~đồ ngu
+~thằng ngu
+~con ngu
+~ngu vãi
+~vãi lồn
+~vãi cặc
+~địt mẹ
+~đụ má
+~đụ mẹ
+~chết mẹ
+~mả cha
+~đồ điên
+~thằng điên
+~con điên
+~mặt lồn
+~óc cặc
+~hãm lồn
+~xàm lồn
+~như cặc
+~như lồn
+~câm mồm
+~câm mẹ
+~đéo mẹ
+~đồ chó
+~thằng chó
+~con chó
+
+# Squashed obfuscated teencode forms (catches "đ.m", "d m", "đ-m", "v.c.l", etc.)
+!dm
+!đm
+!dmm
+!đmm
+!vcl
+!vkl
+!clm
+!cml
+!dcm
+!dkm
+!cmm

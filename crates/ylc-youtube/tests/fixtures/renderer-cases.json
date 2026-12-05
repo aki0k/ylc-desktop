@@ -1,0 +1,224 @@
+{
+  "continuationContents": {
+    "liveChatContinuation": {
+      "actions": [
+        {
+          "addChatItemAction": {
+            "item": {
+              "unsupportedRenderer": {
+                "id": "unknown"
+              }
+            }
+          }
+        },
+        {
+          "addChatItemAction": {
+            "item": {
+              "liveChatTextMessageRenderer": {
+                "id": 42
+              }
+            }
+          }
+        },
+        {
+          "addChatItemAction": {
+            "item": {
+              "liveChatTextMessageRenderer": {
+                "id": "roles-1",
+                "authorName": {
+                  "simpleText": "@roles"
+                },
+                "authorBadges": [
+                  {
+                    "liveChatAuthorBadgeRenderer": {
+                      "icon": {
+                        "iconType": "OWNER"
+                      }
+                    }
+                  },
+                  {
+                    "liveChatAuthorBadgeRenderer": {
+                      "icon": {
+                        "iconType": "MODERATOR"
+                      }
+                    }
+                  },
+                  {
+                    "liveChatAuthorBadgeRenderer": {
+                      "icon": {
+                        "iconType": "VERIFIED"
+                      }
+                    }
+                  },
+                  {
+                    "liveChatAuthorBadgeRenderer": {
+                      "customThumbnail": {
+                        "thumbnails": [
+                          {
+                            "url": "//example.com/badge.png"
+                          }
+                        ]
+                      },
+                      "tooltip": "Member (1 year)"
+                    }
+                  }
+                ],
+                "message": {
+                  "runs": [
+                    {
+                      "text": "Hello "
+                    },
+                    {
+                      "emoji": {
+                        "emojiId": "👋",
+                        "image": {}
+                      }
+                    },
+                    {
+                      "emoji": {
+                        "emojiId": "UC_example_emoji",
+                        "isCustomEmoji": true,
+                        "shortcuts": [
+                          ":party:"
+                        ],
+                        "image": {
+                          "thumbnails": [
+                            {
+                              "url": "https://example.com/party.png"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "addChatItemAction": {
+            "item": {
+              "liveChatPaidStickerRenderer": {
+                "id": "sticker-1",
+                "authorName": {
+                  "simpleText": "@sticker"
+                },
+                "purchaseAmountText": {
+                  "simpleText": "$5.00"
+                },
+                "backgroundColor": 4280150454,
+                "moneyChipBackgroundColor": 4278239141,
+                "moneyChipTextColor": 2148211231,
+                "sticker": {
+                  "thumbnails": [
+                    {
+                      "url": "https://example.com/sticker.png"
+                    }
+                  ],
+                  "accessibility": {
+                    "accessibilityData": {
+                      "label": "A dancing cat"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "addChatItemAction": {
+            "item": {
+              "liveChatMembershipItemRenderer": {
+                "id": "milestone-1",
+                "authorName": {
+                  "simpleText": "@milestone"
+                },
+                "headerPrimaryText": {
+                  "runs": [
+                    {
+                      "text": "Member for "
+                    },
+                    {
+                      "text": "12",
+                      "bold": true
+                    },
+                    {
+                      "text": " months"
+                    }
+                  ]
+                },
+                "headerSubtext": {
+                  "simpleText": "Example tier"
+                },
+                "message": {
+                  "runs": [
+                    {
+                      "text": "Still here!"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "addChatItemAction": {
+            "item": {
+              "liveChatSponsorshipsGiftRedemptionAnnouncementRenderer": {
+                "id": "redemption-1",
+                "authorName": {
+                  "simpleText": "@recipient"
+                },
+                "message": {
+                  "runs": [
+                    {
+                      "text": "Received a gift membership from "
+                    },
+                    {
+                      "text": "@giver"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "markChatItemAsDeletedAction": {
+            "targetItemId": "deleted-1"
+          }
+        },
+        {
+          "replaceChatItemAction": {
+            "targetItemId": "roles-1",
+            "replacementItem": {
+              "liveChatTextMessageRenderer": {
+                "id": "roles-1",
+                "message": {
+                  "simpleText": "Updated"
+                }
+              }
+            }
+          }
+        },
+        {
+          "replaceChatItemAction": {
+            "targetItemId": "placeholder-1",
+            "replacementItem": {
+              "liveChatPlaceholderItemRenderer": {}
+            }
+          }
+        }
+      ],
+      "continuations": [
+        {
+          "timedContinuationData": {
+            "continuation": "fixture-next",
+            "timeoutMs": 42000
+          }
+        }
+      ]
+    }
+  }
+}

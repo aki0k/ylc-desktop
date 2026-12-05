@@ -1,0 +1,6 @@
+YLC uses the YouTube live-chat request protocol documented by the MIT-licensed
+youtube_chat_rs project by lemolatoon (https://github.com/lemolatoon/youtube_chat_rs).
+YLC implements that protocol independently.
+
+Lexend Deca is distributed under the SIL Open Font License 1.1. See
+web/shared/fonts/OFL.txt for the copyright and full license text.

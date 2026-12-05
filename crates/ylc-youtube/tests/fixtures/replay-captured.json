@@ -1,0 +1,69 @@
+{
+  "continuationContents": {
+    "liveChatContinuation": {
+      "actions": [
+        {
+          "addChatItemAction": {
+            "item": {
+              "liveChatPaidStickerRenderer": {
+                "id": "captured-sticker",
+                "timestampUsec": "1796436000123456",
+                "authorName": {
+                  "simpleText": "@sticker"
+                },
+                "authorExternalChannelId": "UCabcdefghijklmnopqrstuv",
+                "purchaseAmountText": {
+                  "simpleText": "¥200"
+                },
+                "backgroundColor": 4278248959,
+                "moneyChipBackgroundColor": 4278248959,
+                "moneyChipTextColor": 4278190080,
+                "sticker": {
+                  "thumbnails": [
+                    {
+                      "url": "https://example.com/sticker.png",
+                      "width": 128,
+                      "height": 128
+                    }
+                  ],
+                  "accessibility": {
+                    "accessibilityData": {
+                      "label": "Sticker description"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "addChatItemAction": {
+            "item": {
+              "liveChatSponsorshipsGiftRedemptionAnnouncementRenderer": {
+                "id": "captured-redemption",
+                "timestampUsec": "1796436000123456",
+                "authorName": {
+                  "simpleText": "@recipient"
+                },
+                "authorExternalChannelId": "UCabcdefghijklmnopqrstuv",
+                "message": {
+                  "runs": [
+                    {
+                      "text": "received a gift membership by ",
+                      "italics": true
+                    },
+                    {
+                      "text": "@example from chat",
+                      "bold": true,
+                      "italics": true
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

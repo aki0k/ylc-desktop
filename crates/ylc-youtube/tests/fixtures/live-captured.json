@@ -1,0 +1,210 @@
+{
+  "continuationContents": {
+    "liveChatContinuation": {
+      "actions": [
+        {
+          "addChatItemAction": {
+            "item": {
+              "liveChatTextMessageRenderer": {
+                "message": {
+                  "runs": [
+                    {
+                      "text": "Xin chào! "
+                    },
+                    {
+                      "emoji": {
+                        "emojiId": "😊",
+                        "shortcuts": [
+                          ":wave:"
+                        ],
+                        "image": {
+                          "thumbnails": [
+                            {
+                              "url": "https://example.com/emoji.png"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                "authorName": {
+                  "simpleText": "@example"
+                },
+                "authorPhoto": {
+                  "thumbnails": [
+                    {
+                      "url": "https://example.com/avatar.png"
+                    }
+                  ]
+                },
+                "authorBadges": [
+                  {
+                    "liveChatAuthorBadgeRenderer": {
+                      "tooltip": "Member (2 months)",
+                      "customThumbnail": {
+                        "thumbnails": [
+                          {
+                            "url": "https://example.com/member.png"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "id": "text-1",
+                "timestampUsec": "1796436000123456",
+                "authorExternalChannelId": "UCabcdefghijklmnopqrstuv"
+              }
+            }
+          }
+        },
+        {
+          "addChatItemAction": {
+            "item": {
+              "liveChatMembershipItemRenderer": {
+                "headerSubtext": {
+                  "runs": [
+                    {
+                      "text": "Welcome to "
+                    },
+                    {
+                      "text": "Example tier"
+                    },
+                    {
+                      "text": "!"
+                    }
+                  ]
+                },
+                "authorName": {
+                  "simpleText": "@example"
+                },
+                "authorPhoto": {
+                  "thumbnails": [
+                    {
+                      "url": "https://example.com/avatar.png"
+                    }
+                  ]
+                },
+                "authorBadges": [
+                  {
+                    "liveChatAuthorBadgeRenderer": {
+                      "tooltip": "Member (2 months)",
+                      "customThumbnail": {
+                        "thumbnails": [
+                          {
+                            "url": "https://example.com/member.png"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "id": "member-1",
+                "timestampUsec": "1796436000123456",
+                "authorExternalChannelId": "UCabcdefghijklmnopqrstuv"
+              }
+            }
+          }
+        },
+        {
+          "addChatItemAction": {
+            "item": {
+              "liveChatPaidMessageRenderer": {
+                "authorName": {
+                  "simpleText": "@example"
+                },
+                "authorPhoto": {
+                  "thumbnails": [
+                    {
+                      "url": "https://example.com/avatar.png"
+                    }
+                  ]
+                },
+                "purchaseAmountText": {
+                  "simpleText": "$2.00"
+                },
+                "message": {
+                  "runs": [
+                    {
+                      "text": "Enjoy the stream!"
+                    }
+                  ]
+                },
+                "headerBackgroundColor": 4278237396,
+                "headerTextColor": 4278190080,
+                "bodyBackgroundColor": 4278248959,
+                "bodyTextColor": 4278190080,
+                "id": "paid-1",
+                "timestampUsec": "1796436000123456",
+                "authorExternalChannelId": "UCabcdefghijklmnopqrstuv"
+              }
+            }
+          }
+        },
+        {
+          "addChatItemAction": {
+            "item": {
+              "liveChatSponsorshipsGiftPurchaseAnnouncementRenderer": {
+                "id": "gift-1",
+                "timestampUsec": "1796436000123456",
+                "authorExternalChannelId": "UCabcdefghijklmnopqrstuv",
+                "header": {
+                  "liveChatSponsorshipsHeaderRenderer": {
+                    "authorName": {
+                      "simpleText": "@giver"
+                    },
+                    "authorPhoto": {
+                      "thumbnails": [
+                        {
+                          "url": "https://example.com/giver.png"
+                        }
+                      ]
+                    },
+                    "primaryText": {
+                      "runs": [
+                        {
+                          "text": "@giver"
+                        },
+                        {
+                          "text": " gifted "
+                        },
+                        {
+                          "text": "5",
+                          "bold": true
+                        },
+                        {
+                          "text": " "
+                        },
+                        {
+                          "text": "Example channel",
+                          "bold": true
+                        },
+                        {
+                          "text": " memberships"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "removeChatItemAction": {
+            "targetItemId": "removed-1"
+          }
+        }
+      ],
+      "continuations": [
+        {
+          "invalidationContinuationData": {
+            "continuation": "fixture-next",
+            "timeoutMs": 3150
+          }
+        }
+      ]
+    }
+  }
+}

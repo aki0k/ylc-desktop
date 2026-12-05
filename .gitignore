@@ -1,0 +1,19 @@
+/target/
+/web/node_modules/
+/web/dist/*
+!/web/dist/.gitkeep
+/apps/ylc/resources/model/
+/apps/ylc/resources/*.dylib
+/apps/ylc/resources/*.dll
+/apps/ylc/resources/*.so
+.DS_Store
+
+# Local tooling and plans
+/.codex/
+/.claude/
+/.agents/
+/.agentkit/
+/plans/
+
+# Browser automation logs and screenshots
+/.playwright-mcp/
