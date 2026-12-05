@@ -120,11 +120,16 @@ See [`THIRD_PARTY_NOTICES`](./THIRD_PARTY_NOTICES) for model and dataset licensi
 ```bash
 cd web && bun run build && cd ..
 cargo build -p ylc --release
-cargo packager --release --config apps/ylc/Packager.toml
 
-# On macOS, package only the macOS formats (the config also lists Windows installers)
-cargo packager --release --config apps/ylc/Packager.toml --formats app,dmg
+# macOS: builds YLC.app, ad-hoc signs the whole bundle, and creates the .dmg
+./tools/package-macos.sh
+
+# Windows: NSIS and MSI installers
+cargo packager --release --config apps/ylc/Packager.toml --formats nsis,wix
 ```
+
+On macOS, always package with `tools/package-macos.sh`. Plain `cargo packager` leaves only the
+executable signed, so a downloaded copy fails Gatekeeper with "YLC.app is damaged".
 
 ## Architecture & Credits
 
